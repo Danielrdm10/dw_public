@@ -35,9 +35,10 @@ def microdado(df, ocor, qualif_oco, mes, ano):
     )
     vit = pd.merge(
         vit,
-        ocor[
+        ocor[ocor["contagem"] == "Vítima"][
             [
                 "chave",
+                "ocorid",
                 "munic",
                 "etit",
                 "datahorafato",
@@ -46,8 +47,8 @@ def microdado(df, ocor, qualif_oco, mes, ano):
                 "endfato_uf",
             ]
         ],
-        on="chave",
-        how="left",
+        on=["chave", "ocorid"],
+        how="inner",
     )
 
     vit = vit[
@@ -61,6 +62,7 @@ def microdado(df, ocor, qualif_oco, mes, ano):
             "risp",
             "delito_do",
             "localfato",
+            "endfato_uf",
             "munic",
         ]
     ]

@@ -151,7 +151,7 @@ def base_dp(df, ocor, qualif, qualif_oco, armas, mes, ano):
         .groupby("cisp")
         .size()
     )
-    armas.name = "armas"
+    armas.name = "armas_apreendidas"
     base_dp = pd.merge(base_dp, armas, left_on="cisp", right_on=armas.index, how="left")
     base_dp.rename(columns={"munic": "mcirc"}, inplace=True)
 
